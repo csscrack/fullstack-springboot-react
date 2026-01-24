@@ -25,7 +25,6 @@ export default function AddUser() {
 
     const handleSubmit  = (e) =>{
         e.preventDefault();
-        // await axios.post("http://localhost:8080/user", user);
         dispatch(addUser(user));
         navigate("/");
     };

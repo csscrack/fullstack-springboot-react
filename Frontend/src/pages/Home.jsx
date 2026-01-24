@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import {getUsers, deleteUser} from '../store/userSlice'
 
 export default function Home() {
-    const {data: users, status} = useSelector(state=> state.users);
+    const {data: users, loading, error} = useSelector(state=> state.users);
     const dispatch = useDispatch();
     const {id} = useParams();
 
@@ -13,10 +13,10 @@ export default function Home() {
         dispatch(getUsers());
     }, []);
 
-    if(status === 'loading'){
+    if(loading){
         return <p>loading...</p>
     }
-    if(status === 'error'){
+    if(error){
         return <p>Something went wrong! Try again later</p>
     }
 

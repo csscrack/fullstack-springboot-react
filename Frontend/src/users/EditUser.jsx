@@ -25,7 +25,6 @@ export default function EditUser() {
 
     //load user
     useEffect(()=>{
-        // loadUser();
         dispatch(fetchUserById(id));
     },[id, dispatch]);
 
@@ -36,15 +35,9 @@ export default function EditUser() {
         }
     },[selectedUser]);
 
-    // const loadUser = async ()=>{
-    //     const result = await axios.get(`http://localhost:8080/user/${id}`);
-    //     setUser(result.data);
-    // }
-
     // submit updated user
     const onSubmitHandler = async (e) =>{
         e.preventDefault();
-        // await axios.put(`http://localhost:8080/user/${id}`, user);
         dispatch(updateUser({
             id, 
             user,

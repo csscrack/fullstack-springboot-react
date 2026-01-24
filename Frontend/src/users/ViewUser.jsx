@@ -8,20 +8,12 @@ export default function ViewUser() {
   const { selectedUser, loading } = useSelector((state) => state.users);
   const {id} = useParams();
 
-  // const [user, setUser] = useState({
-  //   name:"",
-  //   username:"",
-  //   email:""
-  // });
-
   useEffect(()=>{
     loadUser();
   }, [id, dispatch]);
 
 
   const loadUser = async () =>{
-    // const result = await axios.get(`http://localhost:8080/user/${id}`);
-    // setUser(result.data);
     dispatch(fetchUserById(id)); 
   };
 
