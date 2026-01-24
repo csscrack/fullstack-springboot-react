@@ -1,6 +1,9 @@
 import { Link } from "react-router-dom";
+import { useDispatch } from "react-redux";
+import {openAddUserForm} from '../store/userSlice'
 
 export default function Navbar() {
+    const dispatch = useDispatch();
   return (
     <div>
         <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
@@ -21,7 +24,7 @@ export default function Navbar() {
                     <span className="navbar-toggler-icon"></span>
                 </button>
 
-                <Link className="btn btn-outline-light" to="/adduser">Add User</Link>
+                <Link className="btn btn-outline-light" to="/adduser" onClick={() => dispatch((openAddUserForm()))}>Add User</Link>
             </div>
         </nav>
     </div>

@@ -1,26 +1,27 @@
-import React, {useEffect, useState} from 'react'
-import axios from 'axios';
+import React, {useEffect} from 'react'
 import { Link, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import {getUsers, deleteUser} from '../store/userSlice'
 
 export default function Home() {
-
-    const [users, setUsers] = useState([]);
+    const {data: users, status} = useSelector(state=> state.users);
+    const dispatch = useDispatch();
     const {id} = useParams();
 
     useEffect(() => {
-        loadUsers();
+        // loadUsers();
+        dispatch(getUsers());
     }, []);
 
-    const loadUsers = async () =>{
-        const result = await axios.get("http://localhost:8080/users");
-        setUsers(result.data);
-        // console.log(result.data);   
-    };
+    if(status === 'loading'){
+        return <p>loading...</p>
+    }
+    if(status === 'error'){
+        return <p>Something went wrong! Try again later</p>
+    }
 
-    const deleteUser = async (id) =>{
-        await axios.delete(`http://localhost:8080/user/${id}`)
-        loadUsers();
-
+    const removeUser = async (id) =>{
+        dispatch(deleteUser(id));
     }
 
   return (
@@ -57,7 +58,7 @@ export default function Home() {
                                     >
                                      Edit
                                     </Link>
-                                    <button className='btn btn-danger mx-2' onClick={()=>deleteUser(user.id)}>Delete</button>
+                                    <button className='btn btn-danger mx-2' onClick={()=>removeUser(user.id)}>Delete</button>
                                 </td>
                             </tr>
                        )))

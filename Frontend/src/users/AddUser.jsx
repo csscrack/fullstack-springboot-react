@@ -1,15 +1,19 @@
-import axios from 'axios';
 import React, { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import {addUser, closeAddUserForm } from '../store/userSlice'
 
 export default function AddUser() {
     let navigate = useNavigate();
+    const dispatch = useDispatch();
+    const {isFormOpen, loading, error} = useSelector(state => state.users);
     const [user, setUser] = useState({
         name : "",
         username: "",
         email: ""
     });
 
+    if(!isFormOpen) return null;
     const {name, username, email} = user;
 
     const onInputChangeHandler = (e)=>{
@@ -19,19 +23,24 @@ export default function AddUser() {
         })
     };
 
-    const onSubmitHandler = async (e) =>{
+    const handleSubmit  = (e) =>{
         e.preventDefault();
-        await axios.post("http://localhost:8080/user", user);
+        // await axios.post("http://localhost:8080/user", user);
+        dispatch(addUser(user));
         navigate("/");
+    };
 
+    const handleCancel = () =>{
+        dispatch(closeAddUserForm());
+        navigate("/");
+    };
 
-    }
   return (
     <div className='container'>
         <div className='row'>
             <div className='col-md-6 offset-md-3 border rounded p-4 mt-2 shadow'>
                 <h2 className='text-center m-4'>Register User</h2>
-                <form onSubmit={onSubmitHandler}>
+                <form onSubmit={handleSubmit}>
                     <div className='mb-3'>
                         <label htmlFor='Name' className='fprm-label'>Name</label>
                         <input 
@@ -68,9 +77,11 @@ export default function AddUser() {
                     <button type='submit' className='btn btn-outline-primary'>
                         Submit
                     </button>
-                    <button type='submit' className='btn btn-outline-danger mx-2'>
+                    <button type='submit' className='btn btn-outline-danger mx-2' onClick={handleCancel}>
                         Cancel
                     </button>
+
+                    {error && <p className='text-danger'>{error}</p>}
                 </form>
             </div>
         </div>

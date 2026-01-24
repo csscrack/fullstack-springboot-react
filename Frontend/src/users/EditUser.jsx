@@ -1,8 +1,11 @@
-import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom';
+import { useSelector, useDispatch } from 'react-redux';
+import { fetchUserById, updateUser } from '../store/userSlice';
 
 export default function EditUser() {
+    const dispatch = useDispatch();
+    const {selectedUser, loading} = useSelector(state=> state.users);
     let navigate = useNavigate();
     const {id} = useParams();
     const [user, setUser] = useState({
@@ -20,21 +23,39 @@ export default function EditUser() {
         })
     };
 
+    //load user
     useEffect(()=>{
-        loadUser();
-    },[])
+        // loadUser();
+        dispatch(fetchUserById(id));
+    },[id, dispatch]);
 
-    const loadUser = async ()=>{
-        const result = await axios.get(`http://localhost:8080/user/${id}`);
-        setUser(result.data);
-    }
+    // prefill form
+    useEffect(()=>{
+        if(selectedUser){
+            setUser(selectedUser);
+        }
+    },[selectedUser]);
 
+    // const loadUser = async ()=>{
+    //     const result = await axios.get(`http://localhost:8080/user/${id}`);
+    //     setUser(result.data);
+    // }
+
+    // submit updated user
     const onSubmitHandler = async (e) =>{
         e.preventDefault();
-        await axios.put(`http://localhost:8080/user/${id}`, user);
-        navigate("/");
+        // await axios.put(`http://localhost:8080/user/${id}`, user);
+        dispatch(updateUser({
+            id, 
+            user,
+        }))
+        .unwrap()
+        .then(()=> navigate("/"))
+        .catch((err)=> console.error(err));
     };
     
+    if(loading) return <p>Loading...</p>
+
   return (
     <div className='container'>
         <div className='row'>

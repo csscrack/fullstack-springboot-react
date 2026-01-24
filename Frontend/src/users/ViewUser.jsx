@@ -1,26 +1,32 @@
-import axios from 'axios';
-import React, { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import React, { useEffect} from 'react'
+import { Link, useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchUserById } from '../store/userSlice';
 
 export default function ViewUser() {
-
-  const [user, setUser] = useState({
-    name:"",
-    username:"",
-    email:""
-  });
-
+  const dispatch = useDispatch();
+  const { selectedUser, loading } = useSelector((state) => state.users);
   const {id} = useParams();
+
+  // const [user, setUser] = useState({
+  //   name:"",
+  //   username:"",
+  //   email:""
+  // });
 
   useEffect(()=>{
     loadUser();
-  }, []);
+  }, [id, dispatch]);
 
 
   const loadUser = async () =>{
-    const result = await axios.get(`http://localhost:8080/user/${id}`);
-    setUser(result.data);
-  }
+    // const result = await axios.get(`http://localhost:8080/user/${id}`);
+    // setUser(result.data);
+    dispatch(fetchUserById(id)); 
+  };
+
+  if (loading) return <p>Loading...</p>;
+  if (!selectedUser) return null;
 
   return (
     <div className='container'>
@@ -30,19 +36,19 @@ export default function ViewUser() {
 
           <div className='card'>
             <div className='card-header'>
-              Details of user id : {user.id}
+              Details of user id : {selectedUser.id}
               <ul className='list-group list-group-flush'>
                 <li className='list-group-item'>
                   <strong>Name:</strong>
-                  {user.name}
+                  {selectedUser.name}
                 </li>
                 <li className='list-group-item'>
                   <strong>Username:</strong>
-                  {user.username}
+                  {selectedUser.username}
                 </li>
                 <li className='list-group-item'>
                   <strong>Email:</strong>
-                  {user.email}
+                  {selectedUser.email}
                 </li>
               </ul>
             </div>
